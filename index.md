@@ -1,225 +1,174 @@
 ---
-layout: default
+layout: home
 title: Zhangrui Yang (杨章睿) | Tongji University
 ---
 
-<style>
-  #academic-profile {
-    --primary: #2c3e50;
-    --accent: #007bff;
-    --border: #e9ecef;
-    --muted: #666;
-    color: var(--primary);
-    line-height: 1.65;
-    padding-top: 20px;
-    overflow-wrap: break-word;
-  }
-  #academic-profile .profile-container { display: flow-root; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
-  #academic-profile .profile-pic { float: right; width: 150px; max-width: 100%; height: auto; border-radius: 8px; margin: 0 0 10px 20px; box-shadow: 0 4px 8px rgba(0,0,0,.1); }
-  #academic-profile .profile-name { margin-top: 0; }
-  #academic-profile h2 { border-bottom: 2px solid var(--border); padding-bottom: 5px; margin-top: 36px !important; color: var(--primary); clear: both; }
-  #academic-profile .pub-card { border-left: 4px solid var(--border); padding: 10px 15px; margin-bottom: 12px; background: #fcfcfc; }
-  #academic-profile .exp-card { border: 1px solid var(--border); border-radius: 8px; padding: 15px; margin-bottom: 15px; background: #fff; }
-  #academic-profile .card-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
-  #academic-profile .card-heading strong, #academic-profile .pub-title { font-size: 1.08em; }
-  #academic-profile .pub-title { display: block; }
-  #academic-profile .meta { color: var(--muted); font-size: .9em; }
-  #academic-profile .card-body { margin: 8px 0 0; color: #555; font-size: .95em; }
-  #academic-profile .card-body ul { margin: 6px 0 0; padding-left: 1.25em; }
-  #academic-profile .badge-row { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-  #academic-profile .pill { padding: 2px 10px; font-size: .8em; border-radius: 4px; text-decoration: none !important; display: inline-block; }
-  #academic-profile .pill-red { background: #b31b1b; color: #fff !important; }
-  #academic-profile .pill-gray { background: #24292e; color: #fff !important; }
-  #academic-profile .pill-yellow { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
-  #academic-profile .pill-skill { background: #f0f2f5; color: #495057; border: 1px solid #d1d9e6; margin: 2px 4px 2px 0; }
-  #academic-profile .honors { padding-left: 1.25em; }
-  #academic-profile .honors li { margin-bottom: 8px; }
-  #academic-profile .course-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 12px; list-style: none; padding: 0; margin-bottom: 0; }
-  #academic-profile .course-list li::before { content: '• '; color: var(--accent); }
-  #academic-profile .education-card { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 12px; }
-  @media (max-width: 600px) {
-    #academic-profile .profile-pic { float: none; display: block; margin: 0 auto 20px; }
-    #academic-profile .card-heading { display: block; }
-    #academic-profile .card-heading .meta, #academic-profile .card-heading .pill { display: inline-block; margin-top: 4px; }
-  }
-</style>
-
 <div id="academic-profile">
-  <div class="profile-container">
-    <img src="{{ '/assets/images/profile.jpg' | relative_url }}" class="profile-pic" alt="Portrait of Zhangrui Yang">
-    <h1 class="profile-name">Zhangrui Yang (杨章睿)</h1>
-    <p>
-      Undergraduate Researcher &amp; Incoming Ph.D. Student (2027)<br>
-      Computer Science and Technology (Elite Program)<br>
-      <a href="https://ghc.tongji.edu.cn/">Guohao College</a>, Tongji University
-    </p>
-    <p>
-      <a href="mailto:jerry.zryang@hotmail.com">Email</a> &nbsp;|&nbsp;
-      <a href="https://github.com/Yarathustra">GitHub</a> &nbsp;|&nbsp;
-      <a href="https://scholar.google.com/citations?user=1io0foEAAAAJ">Google Scholar</a>
-    </p>
+  <div class="hero">
+    <div class="wrap introduction">
+      {% include skyline.svg %}
+      <div class="identity">
+        <h1>Zhangrui Yang <span lang="zh-CN">杨章睿</span></h1>
+        <p class="role">Undergraduate Researcher <span>·</span> Incoming Ph.D. Student (2027)</p>
+        <p class="school">Computer Science and Technology (Elite Program)<br><a href="https://ghc.tongji.edu.cn/">Guohao College</a>, Tongji University</p>
+        <div class="contact">
+          <a href="mailto:jerry.zryang@hotmail.com" title="jerry.zryang@hotmail.com"><svg class="icon"><use href="#mail"/></svg>Email</a>
+          <a href="https://github.com/Yarathustra"><svg class="icon"><use href="#github"/></svg>GitHub</a>
+          <a href="https://scholar.google.com/citations?user=1io0foEAAAAJ"><svg class="icon"><use href="#scholar"/></svg>Google Scholar</a>
+        </div>
+      </div>
+      <img class="portrait" src="{{ '/assets/images/profile.jpg' | relative_url }}" width="1064" height="1063" alt="Zhangrui Yang">
+    </div>
   </div>
 
-  <section>
-    <h2>About</h2>
-    <p>
-      I am an undergraduate researcher in the Computer Science and Technology Elite Program at Guohao College, Tongji University. I have received a provisional offer to pursue a Ph.D. in Computer Science and Technology at Tongji University, starting in 2027.
-    </p>
-    <p>
-      My research interests center on <strong>spatial intelligence, 3D generative modeling, and computer vision</strong>. I am particularly interested in autoregressive 3D scene generation, long-range spatial consistency, and the generation of scalable and coherent 3D environments. My previous research also includes adversarial robustness and semantic segmentation.
-    </p>
-  </section>
+  <div class="wrap content">
+    <section id="about">
+      <h2>About</h2>
+      <p>My research interests lie in <strong>spatial intelligence</strong> and <strong>3D generative modeling</strong>. I’m fascinated by how generative models can turn an idea into a world we can explore. My earlier work focused on adversarial robustness and semantic segmentation.</p>
+    </section>
 
-  <section>
-    <h2>Publications</h2>
-    <div class="pub-card">
-      <strong class="pub-title">Pseudo-Label Refinement for Robust Wheat Head Segmentation via Two-Stage Hybrid Training</strong>
-      <span style="color:#555;">Jiahao Jiang*, <strong>Zhangrui Yang*</strong>, Xuanhan Wang, Jingkuan Song</span><br>
-      <em>CVPPA Workshop, ICCV 2025 (Extended Abstract)</em>
-      <div class="badge-row">
-        <a href="https://arxiv.org/abs/2512.11874" class="pill pill-red">arXiv</a>
-      </div>
-    </div>
-    <small>* Equal contribution</small>
-  </section>
+    <section id="publications">
+      <h2>Publications</h2>
+      <article class="publication">
+        <button type="button" class="teaser" data-dialog="figure" aria-label="Enlarge wheat segmentation results" aria-haspopup="dialog">
+          <img class="results" src="{{ '/assets/images/wheat-segmentation.webp' | relative_url }}" alt="Wheat images alongside ground truth annotations and model predictions" width="2560" height="1600">
+          <span class="enlarge"><svg class="icon"><use href="#zoom"/></svg></span>
+        </button>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2512.11874">Pseudo-Label Refinement for Robust Wheat Head Segmentation via Two-Stage Hybrid Training</a></h3>
+          <p class="authors">Jiahao Jiang*, <strong>Zhangrui Yang*</strong>, Xuanhan Wang, Jingkuan Song</p>
+          <p class="venue"><em>CVPPA Workshop, ICCV 2025</em> <span>(Extended Abstract)</span></p>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2512.11874"><svg class="icon"><use href="#pdf"/></svg>PDF</a>
+            <a href="https://arxiv.org/abs/2512.11874"><svg class="icon"><use href="#external"/></svg>arXiv</a>
+            <button type="button" data-dialog="citation" aria-haspopup="dialog"><svg class="icon"><use href="#quote"/></svg>BibTeX</button>
+            <small>* Equal contribution</small>
+          </div>
+        </div>
+      </article>
+    </section>
 
-  <section>
-    <h2>Research Experience</h2>
-    <div class="exp-card">
-      <div class="card-heading">
-        <strong>BF-Attack</strong>
-        <span class="meta">Sep 2025 – Apr 2026</span>
+    <section id="research">
+      <h2>Research Experience</h2>
+      <div class="exp-card">
+        <div class="card-heading">
+          <strong>BF-Attack</strong>
+          <span class="meta">Sep 2025 – Apr 2026</span>
+        </div>
+        <div class="card-body">
+          <strong>Project Lead &amp; Open-Source Maintainer</strong>
+          <p style="margin:6px 0 0;">An open-source research project on transferable adversarial attacks. Responsible for algorithm development, implementation, and repository maintenance.</p>
+        </div>
+        <div class="badge-row">
+          <a href="https://github.com/Yarathustra/BF-Attack" class="pill pill-gray">GitHub / Code</a>
+        </div>
       </div>
-      <div class="card-body">
-        <strong>Project Lead &amp; Open-Source Maintainer</strong>
-        <p style="margin:6px 0 0;">An open-source research project on transferable adversarial attacks. Responsible for algorithm development, implementation, and repository maintenance.</p>
-      </div>
-      <div class="badge-row">
-        <a href="https://github.com/Yarathustra/BF-Attack" class="pill pill-gray">GitHub / Code</a>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="card-heading">
-        <strong>Global Wheat Full Semantic Segmentation (GWFSS)</strong>
-        <span class="pill pill-yellow">Global Rank #2</span>
-      </div>
-      <div class="meta">Mar 2025 – Jun 2025</div>
-      <div class="card-body">
-        <strong>Co-Team Leader &amp; Core Researcher</strong>
-        <ul>
-          <li>Developed a two-stage pseudo-label refinement framework with iterative teacher-student training for wheat head segmentation.</li>
-          <li>Led data augmentation, ablation studies, and hyperparameter optimization.</li>
-          <li>Placed second among 26 teams worldwide; the work subsequently led to a co-first-authored extended abstract at the CVPPA Workshop, ICCV 2025.</li>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Global Wheat Full Semantic Segmentation (GWFSS)</h3>
+          <span class="date">Mar 2025 – Jun 2025</span>
+        </div>
+        <p class="position">Co-Team Leader &amp; Core Researcher</p>
+        <p>We ranked <strong>2nd out of 26 teams worldwide</strong> with a two-stage method for refining pseudo-labels through iterative teacher–student training. I led data augmentation, ablation studies and hyperparameter tuning.</p>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>SurgeryMind <span>— Intelligent Surgical Assistance System</span></h3>
+          <span class="date">Sep 2025 – Aug 2026</span>
+        </div>
+        <p class="position">Technical Lead</p>
+        <p>I led the full-stack development of a surgical assistance system and designed a web interface that combines multimodal inputs with interactive parameter visualization.</p>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>China Undergraduate Mathematical Contest in Modeling</h3>
+          <span class="date">Sep 2025</span>
+        </div>
+        <p class="position">Team Leader</p>
+        <p>Our team used mixed-effects models, survival analysis and tree-based ensembles to study non-invasive prenatal testing.</p>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Collaborative Robot Project</h3>
+          <span class="date">Apr 2025 – May 2025</span>
+        </div>
+        <p class="position">Intern · Shanghai</p>
+        <p>I collected embodied AI data through robotic arm teleoperation, annotated videos and helped run training jobs on a compute cluster.</p>
+      </article>
+    </section>
+
+    <section id="honors">
+      <h2>Selected Honors &amp; Awards</h2>
+      <ul class="awards">
+        <li><span><strong>First-Class Undergraduate Scholarship for Outstanding Students</strong> · Tongji University</span><span class="date">2025–2026</span></li>
+        <li><span><strong>Global Second Place</strong> · Global Wheat Full Semantic Segmentation Competition</span><span class="date">2025</span></li>
+        <li><span><strong>Academic Scholarship</strong> · Guohao College, Tongji University</span><span class="date">2023–2024</span></li>
+      </ul>
+      <details>
+        <summary>Additional honors</summary>
+        <ul class="awards">
+          <li><span><strong>National First Prize</strong> · iCAN AI Challenge (SurgeryMind)</span><span class="date">2026</span></li>
+          <li><span><strong>University-Level Silver Award</strong> · China International College Students’ Innovation Competition</span><span class="date">2026</span></li>
+          <li><span><strong>University-Level Second Prize</strong> · Challenge Cup College Students’ Entrepreneurship Competition</span><span class="date">2026</span></li>
+          <li><span><strong>Shanghai Second Prize</strong> · China Undergraduate Mathematical Contest in Modeling</span><span class="date">2025</span></li>
         </ul>
-      </div>
-    </div>
-  </section>
+      </details>
+    </section>
 
-  <section>
-    <h2>Engineering &amp; Project Experience</h2>
-<div class="exp-card">
-  <div class="card-heading">
-    <strong>SurgeryMind — Intelligent Surgical Assistance System</strong>
-    <span class="meta">Sep 2025 – Aug 2026</span>
+    <section id="education">
+      <h2>Education</h2>
+      <article class="degree">
+        <div class="entry-head">
+          <h3>Tongji University</h3>
+          <span class="date">Expected entry in 2027</span>
+        </div>
+        <p>Ph.D. in Computer Science and Technology · Provisional admission</p>
+      </article>
+      <article class="degree">
+        <div class="entry-head">
+          <h3>Tongji University <span>· Guohao College</span></h3>
+          <span class="date">Sep 2023 – Jun 2027 (expected)</span>
+        </div>
+        <p>B.S. in Computer Science and Technology (Elite Program)</p>
+      </article>
+      <details>
+        <summary>Coursework &amp; technical skills</summary>
+        <p><strong>Selected coursework</strong> · Mathematical Analysis, Advanced Algebra, Probability &amp; Statistics, Data Structures &amp; Algorithms, Database Systems, Pattern Recognition</p>
+        <p><strong>Programming</strong> · Python, C++, Verilog HDL, SQL</p>
+        <p><strong>Frameworks &amp; tools</strong> · PyTorch, Linux, Git, LaTeX</p>
+      </details>
+    </section>
   </div>
 
-  <div class="card-body">
-    <strong>Technical Lead</strong>
-    <ul>
-      <li>Led full-stack system architecture and integrated web-based parameter visualization with multimodal user inputs.</li>
-      <li>Designed and refined the human-computer interaction interface for surgical assistance workflows.</li>
-      <li>Led technical development of the project, which received three innovation and entrepreneurship competition awards.</li>
-    </ul>
+  <dialog id="figure" aria-labelledby="figure-heading">
+    <div class="dialog-head">
+      <h3 id="figure-heading">Wheat head segmentation</h3>
+      <button class="square close" type="button" aria-label="Close figure"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <figure>
+      <img alt="Eight test samples, each shown with ground truth and prediction." width="2560" height="1600">
+      <figcaption><a href="https://arxiv.org/pdf/2512.11874#page=2">Figure 2</a> · Each group shows the input image, ground truth and prediction from left to right.</figcaption>
+    </figure>
+  </dialog>
 
-    <div style="border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px;">
-      <strong>Project Awards</strong>
-      <ul style="list-style: none; padding-left: 0; margin-top: 8px;">
-        <li style="margin-bottom: 8px;">
-          🏆 <strong>National First Prize</strong><br>
-          iCAN AI Challenge
-        </li>
-        <li style="margin-bottom: 8px;">
-          🥈 <strong>University-Level Silver Award</strong><br>
-          China International College Students' Innovation Competition
-        </li>
-        <li>
-          🥈 <strong>University-Level Second Prize</strong><br>
-          Challenge Cup College Students' Entrepreneurship Competition
-        </li>
-      </ul>
+  <dialog id="citation" aria-labelledby="cite-heading">
+    <div class="dialog-head">
+      <h3 id="cite-heading">BibTeX</h3>
+      <button class="square close" type="button" aria-label="Close citation"><svg class="icon"><use href="#close"/></svg></button>
     </div>
-  </div>
-</div>
-    <div class="exp-card">
-      <div class="card-heading">
-        <strong>China Undergraduate Mathematical Contest in Modeling (CUMCM)</strong>
-        <span class="meta">Sep 2025</span>
-      </div>
-      <div class="card-body">
-        <strong>Team Leader</strong>
-        <p style="margin:6px 0 0;">Developed statistical and machine learning models for non-invasive prenatal testing, combining mixed-effects models, survival analysis, decision trees, and ensemble learning. Awarded Shanghai Second Prize.</p>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="card-heading">
-        <strong>Collaborative Robot Project</strong>
-        <span class="meta">Apr 2025 – May 2025</span>
-      </div>
-      <div class="card-body">
-        <strong>Intern · Shanghai</strong>
-        <p style="margin:6px 0 0;">Contributed to embodied AI data collection through master-slave robotic arm teleoperation, video annotation, and cluster-based training workflows.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Selected Honors &amp; Awards</h2>
-    <ul class="honors">
-      <li><strong>First-Class Undergraduate Scholarship for Outstanding Students</strong> — Tongji University, 2025–2026</li>
-      <li><strong>National First Prize</strong> — iCAN AI Challenge, 2026</li>
-      <li><strong>Global Second Place</strong> — Global Wheat Full Semantic Segmentation Competition, 2025</li>
-      <li><strong>Shanghai Second Prize</strong> — China Undergraduate Mathematical Contest in Modeling, 2025</li>
-      <li><strong>University-Level Silver Award</strong> — China International College Students' Innovation Competition</li>
-      <li><strong>University-Level Second Prize</strong> — Challenge Cup College Students' Entrepreneurship Competition</li>
-      <li><strong>Academic Scholarship</strong> — Guohao College, Tongji University, 2023–2024</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <div class="education-card">
-      <div class="card-heading">
-        <strong>Tongji University</strong>
-        <span class="meta">Expected entry: 2027</span>
-      </div>
-      <div>Ph.D. in Computer Science and Technology</div>
-      <small class="meta">Incoming Ph.D. Student · Provisional Admission</small>
-    </div>
-    <div class="education-card">
-      <div class="card-heading">
-        <strong>Tongji University</strong>
-        <span class="meta">Sep 2023 – Jun 2027 (expected)</span>
-      </div>
-      <div>B.S. in Computer Science and Technology (Elite Program)</div>
-      <div class="meta">Guohao College</div>
-      <p style="margin-top:10px; font-weight:600; font-size:.9em; border-top:1px solid #ddd; padding-top:10px;">Selected Coursework</p>
-      <ul class="course-list">
-        <li>Mathematical Analysis</li>
-        <li>Advanced Algebra</li>
-        <li>Probability &amp; Statistics</li>
-        <li>Data Structures &amp; Algorithms</li>
-        <li>Database Systems</li>
-        <li>Pattern Recognition</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Technical Skills</h2>
-    <p>
-      <strong>Programming:</strong> <span class="pill pill-skill">Python</span> <span class="pill pill-skill">C++</span> <span class="pill pill-skill">Verilog HDL</span> <span class="pill pill-skill">SQL</span><br>
-      <strong>Frameworks:</strong> <span class="pill pill-skill">PyTorch</span><br>
-      <strong>Tools:</strong> <span class="pill pill-skill">Linux</span> <span class="pill pill-skill">Git</span> <span class="pill pill-skill">LaTeX</span>
-    </p>
-  </section>
+    <pre id="bibtex">@misc{jiang2025pseudolabel,
+  title = {Pseudo-Label Refinement for Robust Wheat Head Segmentation via Two-Stage Hybrid Training},
+  author = {Jiang, Jiahao and Yang, Zhangrui and Wang, Xuanhan and Song, Jingkuan},
+  year = {2025},
+  eprint = {2512.11874},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2512.11874}
+}</pre>
+    <button id="copy" type="button" aria-live="polite">Copy BibTeX</button>
+  </dialog>
 </div>
