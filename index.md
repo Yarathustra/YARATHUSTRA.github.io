@@ -10,7 +10,7 @@ title: Zhangrui Yang (杨章睿) | Tongji University
       <div class="identity">
         <h1><b lang="en">Zhangrui Yang</b> <span lang="zh-CN">杨章睿</span></h1>
         <p class="role"><b data-zh="本科生">Undergraduate Researcher</b> <span>·</span> <b data-zh="拟于 2027 年攻读博士学位">Incoming Ph.D. Student (2027)</b></p>
-        <p class="school"><span data-locale="en">Computer Science and Technology (Elite Program)<br><a href="https://ghc.tongji.edu.cn/">Guohao College</a>, Tongji University</span><span data-locale="zh">计算机科学与技术（拔尖班）<br>同济大学 · <a href="https://ghc.tongji.edu.cn/">国豪书院</a></span></p>
+        <p class="school"><span data-locale="en">Computer Science and Technology (<strong>Elite Program</strong>)<br><a href="https://ghc.tongji.edu.cn/">Guohao College</a>, Tongji University</span><span data-locale="zh">计算机科学与技术（<strong>精英班</strong>）<br>同济大学 · <a href="https://ghc.tongji.edu.cn/">国豪书院</a></span></p>
         <div class="contact">
           <a href="mailto:jerry.zryang@hotmail.com" title="jerry.zryang@hotmail.com"><svg class="icon"><use href="#mail"/></svg><span data-zh="邮箱">Email</span></a>
           <a href="https://github.com/Yarathustra"><svg class="icon"><use href="#github"/></svg>GitHub</a>
@@ -124,16 +124,18 @@ title: Zhangrui Yang (杨章睿) | Tongji University
       <article class="degree">
         <div class="entry-head">
           <h3 data-zh="同济大学">Tongji University</h3>
-          <span class="date" data-zh="预计 2027 年入学">Expected entry in 2027</span>
+          <span class="date" data-zh="2027.09 – 预计 2032">Sep. 2027 – Expected 2032</span>
         </div>
-        <p data-zh="计算机科学与技术 · 博士研究生（已预录取）">Ph.D. in Computer Science and Technology · Provisional admission</p>
+        <p class="college" data-zh="计算机科学与技术学院">School of Computer Science and Technology</p>
+        <p data-zh="计算机科学与技术 · 直博（已预录取）">Direct-entry Ph.D. in Computer Science and Technology (provisional admission)</p>
       </article>
       <article class="degree">
         <div class="entry-head">
-          <h3><b data-zh="同济大学">Tongji University</b> <span data-zh="· 国豪书院">· Guohao College</span></h3>
-          <span class="date" data-zh="2023 年 9 月至 2027 年 6 月（预计）">Sep 2023 – Jun 2027 (expected)</span>
+          <h3 data-zh="同济大学">Tongji University</h3>
+          <span class="date" data-zh="2023.09 – 2027.06">Sep. 2023 – Jun. 2027</span>
         </div>
-        <p data-zh="计算机科学与技术（拔尖班）· 本科">B.S. in Computer Science and Technology (Elite Program)</p>
+        <p class="college" data-zh="国豪书院（拔尖创新人才培养）">Guohao College</p>
+        <p><span data-locale="en">B.Eng. in Computer Science and Technology (<strong>Elite Program</strong>)</span><span data-locale="zh">计算机科学与技术（<strong>精英班</strong>）· 工学学士</span></p>
       </article>
       <details>
         <summary data-zh="课程与技术技能">Coursework &amp; technical skills</summary>

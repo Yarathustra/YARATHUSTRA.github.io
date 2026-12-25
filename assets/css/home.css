@@ -111,7 +111,9 @@ summary:before{content:'';display:block;border:solid currentColor;border-width:0
 details[open] summary:before{transform:rotate(45deg) translate(-1px,-1px)}
 details[open] summary{margin-bottom:13px}
 details p+p{margin-top:7px}
-.degree p{margin-top:4px}
+.degree p{margin-top:4px;text-wrap:pretty}
+.degree .college{font-size:14px;font-weight:500}
+.degree strong{color:var(--accent);white-space:nowrap}
 footer.wrap{margin-top:46px;padding:21px 0 34px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted)}
 footer a{gap:4px}
 /* Figure and citation */
