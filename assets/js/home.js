@@ -62,10 +62,11 @@ window.addEventListener('hashchange',()=>{
 });
 window.addEventListener('load',markSection);
 const theme = $('#theme');
+const isChinese = () => document.documentElement.lang === 'zh-CN';
 function refreshTheme() {
   const dark=document.documentElement.dataset.theme==='dark';
   theme.setAttribute('aria-pressed',String(dark));
-  theme.title=dark?'Switch to light mode':'Switch to dark mode';
+  theme.title=isChinese() ? (dark?'切换至浅色模式':'切换至深色模式') : (dark?'Switch to light mode':'Switch to dark mode');
 }
 theme.addEventListener('click',()=>{
   const root=document.documentElement;
@@ -73,14 +74,53 @@ theme.addEventListener('click',()=>{
   try{localStorage.setItem('zy-color',root.dataset.theme)}catch{}
   refreshTheme();
 });
-refreshTheme();
+// Store the English labels once. Only replace text leaves so links, icons and
+// expanded details stay mounted when the reader changes language.
+const translations = [];
+for (const [key,attr] of [['data-zh',null],['data-zh-alt','alt'],['data-zh-aria-label','aria-label']]) {
+  for (const el of document.querySelectorAll('['+key+']')) {
+    const en = attr ? el.getAttribute(attr) : el.textContent;
+    const zh = el.getAttribute(key);
+    translations.push(chinese => {
+      const value = chinese ? zh : en;
+      if (attr) el.setAttribute(attr,value);
+      else el.textContent=value;
+    });
+  }
+}
+const englishTitle=document.title;
+const description=$('meta[name="description"]');
+const englishDescription=description.content;
+const languages=document.querySelectorAll('[data-language]');
+function setLanguage(lang,remember=false) {
+  const chinese=lang==='zh';
+  const anchor = remember && scrollY>80 && [...document.querySelectorAll('section,article,details,.exp-card,footer')]
+    .filter(el=>el.getBoundingClientRect().top<=105).pop();
+  const offset=anchor && anchor.getBoundingClientRect().top;
+  document.documentElement.lang=chinese?'zh-CN':'en';
+  document.title=chinese?'杨章睿 | 同济大学':englishTitle;
+  description.content=chinese?'杨章睿，同济大学国豪书院本科生，研究兴趣为空间智能与三维生成建模。':englishDescription;
+  for(const translate of translations) translate(chinese);
+  for(const button of languages) button.setAttribute('aria-pressed',String(button.dataset.language===lang));
+  refreshTheme();
+  if(remember) {
+    try { localStorage.setItem('zy-language',lang) } catch {}
+    const url=new URL(location.href);
+    url.searchParams.set('lang',lang);
+    try { history.replaceState(history.state,'',url) } catch {}
+    if(anchor) scrollBy({top:anchor.getBoundingClientRect().top-offset,behavior:'instant'});
+    queueUpdate();
+  }
+}
+for(const button of languages) button.addEventListener('click',()=>setLanguage(button.dataset.language,true));
+setLanguage(initialLanguage);
 for(const opener of document.querySelectorAll('[data-dialog]')){
   const dialog = document.getElementById(opener.dataset.dialog);
   opener.addEventListener('click',()=>{
     if(dialog.id==='figure' && !dialog.querySelector('img').hasAttribute('src')){
       dialog.querySelector('img').src=$('.results').src;
     }
-    if(dialog.id==='citation') $('#copy').textContent='Copy BibTeX';
+    if(dialog.id==='citation') $('#copy').textContent=isChinese()?'复制 BibTeX':'Copy BibTeX';
     dialog.showModal();
   });
   dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
@@ -93,12 +133,12 @@ $('#copy').addEventListener('click',async()=>{
   const node=$('#bibtex');
   try{
     await navigator.clipboard.writeText(node.textContent);
-    $('#copy').textContent='Copied!';
+    $('#copy').textContent=isChinese()?'已复制':'Copied!';
   }catch{
     const range=document.createRange();
     range.selectNodeContents(node);
     const selection=getSelection();
     selection.removeAllRanges();selection.addRange(range);
-    $('#copy').textContent='Selected · Press Ctrl+C or ⌘C';
+    $('#copy').textContent=isChinese()?'已选中，请按 Ctrl+C 或 ⌘C':'Selected · Press Ctrl+C or ⌘C';
   }
 });

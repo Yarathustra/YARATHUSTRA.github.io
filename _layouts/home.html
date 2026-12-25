@@ -15,28 +15,40 @@
   <link rel="canonical" href="{{ '/' | absolute_url }}">
   <link rel="icon" href="{{ '/assets/images/mark.svg' | relative_url }}">
   <link rel="preload" href="{{ '/assets/fonts/noto-sans-sc-name.ttf' | relative_url }}" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.github.build_revision }}">
   <script>try { if(localStorage.getItem('zy-color')==='dark') document.documentElement.dataset.theme='dark' } catch {}</script>
+  <script>
+    const languageParam = new URLSearchParams(location.search).get('lang');
+    let initialLanguage = 'en';
+    try { if (localStorage.getItem('zy-language') === 'zh') initialLanguage = 'zh' } catch {}
+    if (['en', 'zh'].includes(languageParam)) initialLanguage = languageParam;
+    document.documentElement.lang = initialLanguage === 'zh' ? 'zh-CN' : 'en';
+  </script>
 </head>
 <body id="top">
-  <a class="skip" href="#about">Skip to introduction</a>
+  <a class="skip" href="#about" data-zh="跳至个人简介">Skip to introduction</a>
   {% include icons.svg %}
   <header class="masthead">
     <div class="wrap bar">
-      <a class="home" href="#top" aria-label="Zhangrui Yang, back to top"><img src="{{ '/assets/images/mark.svg' | relative_url }}" alt="" width="35" height="35"></a>
-      <nav id="menu" aria-label="Sections">
-        <a href="#about" aria-current="location">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
-        <a href="#honors">Honors</a>
-        <a href="#education">Education</a>
+      <a class="home" href="#top" aria-label="Zhangrui Yang, back to top" data-zh-aria-label="杨章睿，返回顶部"><img src="{{ '/assets/images/mark.svg' | relative_url }}" alt="" width="35" height="35"></a>
+      <nav id="menu" aria-label="Sections" data-zh-aria-label="页面导航">
+        <a href="#about" aria-current="location" data-zh="简介">About</a>
+        <a href="#publications" data-zh="论文">Publications</a>
+        <a href="#research" data-zh="科研">Research</a>
+        <a href="#projects" data-zh="项目">Projects</a>
+        <a href="#honors" data-zh="荣誉">Honors</a>
+        <a href="#education" data-zh="教育">Education</a>
       </nav>
       <div class="preferences">
-        <button type="button" class="square" id="theme" aria-label="Toggle dark mode" aria-pressed="false">
+        <div class="languages" role="group" aria-label="Language" data-zh-aria-label="语言">
+          <button type="button" lang="en" data-language="en" aria-pressed="true" aria-label="English">EN</button>
+          <i aria-hidden="true"></i>
+          <button type="button" lang="zh-CN" data-language="zh" aria-pressed="false" aria-label="中文">中文</button>
+        </div>
+        <button type="button" class="square" id="theme" aria-label="Toggle dark mode" data-zh-aria-label="切换深色模式" aria-pressed="false">
           <svg class="icon day"><use href="#moon"/></svg><svg class="icon night"><use href="#sun"/></svg>
         </button>
-        <button type="button" class="square" id="nav-open" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <button type="button" class="square" id="nav-open" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-zh-aria-label="导航菜单">
           <svg class="icon"><use href="#toggle"/></svg>
         </button>
       </div>
@@ -46,9 +58,9 @@
     {{ content }}
   </main>
   <footer class="wrap">
-    <span>© Zhangrui Yang</span>
-    <a href="#top">Back to top <svg class="icon"><use href="#up"/></svg></a>
+    <span data-zh="© 杨章睿">© Zhangrui Yang</span>
+    <a href="#top"><span data-zh="返回顶部">Back to top</span> <svg class="icon"><use href="#up"/></svg></a>
   </footer>
-  <script src="{{ '/assets/js/home.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
 </body>
 </html>

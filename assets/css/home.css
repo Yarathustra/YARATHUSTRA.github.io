@@ -240,3 +240,34 @@ pre{background:var(--sky);border:1px solid var(--rule);padding:16px;border-radiu
   .teaser{aspect-ratio:1.6}
   .results{width:200%;left:-100%}
 }
+
+/* Language selector and Chinese typesetting */
+.languages{display:flex;align-items:center;position:relative;gap:3px;margin-right:5px}
+.languages button{width:36px;height:40px;font-size:13.5px;font-weight:580;color:var(--muted);letter-spacing:.02em}
+.languages button[lang="zh-CN"]{font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-weight:600}
+.languages button:is([aria-pressed="true"],:hover){color:var(--accent)}
+.languages i{background:var(--rule);width:1.5px;height:15px;transform:skew(-18deg)}
+.languages:after{content:"";position:absolute;bottom:2px;left:8px;width:20px;height:2px;background:var(--accent);border-radius:2px;transition:transform .22s ease}
+html:lang(zh) .languages:after{transform:translateX(43.5px)}
+html:lang(en) [data-locale="zh"],html:lang(zh) [data-locale="en"]{display:none}
+h1 b,.role b,h3 b{font-weight:inherit}
+html:lang(zh) body{font-family:Inter,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;letter-spacing:.012em;line-height:1.85}
+html:lang(zh) h1{font-size:43px;letter-spacing:0;align-items:baseline}
+html:lang(zh) h1 span{order:-1;font-size:1em;letter-spacing:.055em}
+html:lang(zh) h1 b{font-size:.63em;font-weight:530;letter-spacing:-.025em;color:var(--body)}
+html:lang(zh) h2,html:lang(zh) h3,html:lang(zh) .card-heading strong{font-family:inherit;letter-spacing:.015em}
+html:lang(zh) h2{font-size:24px;line-height:1.45;letter-spacing:.055em}
+html:lang(zh) .entry p,html:lang(zh) .card-body p{line-height:1.85}
+html:lang(zh) nav a{letter-spacing:.06em;font-weight:550}
+html:lang(zh) .venue span{margin-left:-.45em}
+@media(max-width:910px) and (min-width:786px){nav{gap:16px}.bar{gap:17px}.preferences{padding-left:10px}}
+@media(max-width:660px){
+  html:lang(zh) h1{display:flex;flex-direction:column;gap:4px;font-size:31px}
+  html:lang(zh) h1 span{margin-top:0}
+  html:lang(zh) h2{font-size:21px}
+  html:lang(zh) .role span{display:inline;font-size:inherit}
+  html:lang(zh) .role{font-size:13.5px}
+  html:lang(zh) .date{white-space:normal}
+  html:lang(zh) .awards .date{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.languages:after{transition:none}}
