@@ -9,8 +9,8 @@ title: Zhangrui Yang (杨章睿) | Tongji University
       {% include skyline.svg %}
       <div class="identity">
         <h1><b lang="en">Zhangrui Yang</b> <span lang="zh-CN">杨章睿</span></h1>
-        <p class="role"><b data-zh="本科生">Undergraduate Researcher</b> <span>·</span> <b data-zh="拟于 2027 年攻读博士学位">Incoming Ph.D. Student (2027)</b></p>
-        <p class="school"><span data-locale="en">Computer Science and Technology (<strong>Elite Program</strong>)<br><a href="https://ghc.tongji.edu.cn/">Guohao College</a>, Tongji University</span><span data-locale="zh">计算机科学与技术（<strong>精英班</strong>）<br>同济大学 · <a href="https://ghc.tongji.edu.cn/">国豪书院</a></span></p>
+        <p class="role" data-zh="同济大学本科生">Undergraduate Researcher at Tongji University</p>
+        <p class="school"><span data-locale="en">Computer Science and Technology (<strong>Elite Program</strong>)</span><span data-locale="zh">计算机科学与技术（<strong>精英班</strong>）</span><br><a href="https://ghc.tongji.edu.cn/" data-zh="国豪书院">Guohao College</a></p>
         <div class="contact">
           <a href="mailto:jerry.zryang@hotmail.com" title="jerry.zryang@hotmail.com"><svg class="icon"><use href="#mail"/></svg><span data-zh="邮箱">Email</span></a>
           <a href="https://github.com/Yarathustra"><svg class="icon"><use href="#github"/></svg>GitHub</a>
@@ -24,20 +24,24 @@ title: Zhangrui Yang (杨章睿) | Tongji University
   <div class="wrap content">
     <section id="about">
       <h2 data-zh="个人简介">About</h2>
-      <p><span data-locale="en">My research interests lie in <strong>spatial intelligence</strong> and <strong>3D generative modeling</strong>. I’m fascinated by how generative models can turn an idea into a world we can explore. My earlier work focused on adversarial robustness and semantic segmentation.</span><span data-locale="zh">我的研究兴趣是<strong>空间智能</strong>与<strong>三维生成建模</strong>。我尤其好奇，生成模型能否把脑海中的构想变成一个可以自由探索的世界？此前，我也研究过对抗鲁棒性和语义分割。</span></p>
+      <p><span data-locale="en">I’m interested in <strong>spatial intelligence</strong> and <strong>3D generative modeling</strong>. I want to build models that let us step into the scenes we imagine and explore them.</span><span data-locale="zh">我关注<strong>空间智能</strong>与<strong>三维生成建模</strong>。我希望借助生成模型，让人走进自己想象中的场景，自由探索。</span></p>
     </section>
 
     <section id="publications">
       <h2 data-zh="论文发表">Publications</h2>
       <article class="publication">
         <button type="button" class="teaser" data-dialog="figure" aria-label="Enlarge wheat segmentation results" data-zh-aria-label="放大麦穗分割结果图" aria-haspopup="dialog">
-          <img class="results" src="{{ '/assets/images/wheat-segmentation.webp' | relative_url }}" alt="Wheat images alongside ground truth annotations and model predictions" data-zh-alt="麦穗图像、人工标注与模型预测对比" width="2560" height="1600">
-          <span class="enlarge"><svg class="icon"><use href="#zoom"/></svg></span>
+          <span class="sample">
+            <img class="results" src="{{ '/assets/images/wheat-segmentation.webp' | relative_url }}" alt="Wheat image alongside the ground truth and model prediction" data-zh-alt="麦穗原图、人工标注与模型预测对比" width="2560" height="1600">
+            <span class="enlarge"><svg class="icon"><use href="#zoom"/></svg></span>
+          </span>
+          <span class="sample-labels"><span data-zh="原图">Input</span><span data-zh="人工标注">Ground truth</span><span data-zh="模型预测">Prediction</span></span>
         </button>
         <div>
           <h3><a href="https://arxiv.org/abs/2512.11874" data-zh="面向鲁棒麦穗分割的两阶段混合训练与伪标签优化">Pseudo-Label Refinement for Robust Wheat Head Segmentation via Two-Stage Hybrid Training</a></h3>
           <p class="authors">Jiahao Jiang*, <strong lang="en">Zhangrui Yang*</strong>, Xuanhan Wang, Jingkuan Song</p>
-          <p class="venue"><em data-zh="ICCV 2025 · CVPPA 研讨会">CVPPA Workshop, ICCV 2025</em> <span data-zh="（扩展摘要）">(Extended Abstract)</span></p>
+          <p class="venue"><a href="https://cvppa2025.github.io/programme/#competition-session"><em data-zh="ICCV 2025 · CVPPA 研讨会">CVPPA Workshop, ICCV 2025</em></a> <span data-zh="（扩展摘要）">(Extended Abstract)</span></p>
+          <p class="finding"><span data-locale="en">We trained on pseudo-labels and fine-tuned on 99 annotated images, achieving <strong>70.99% mIoU</strong> on the GWFSS test set.</span><span data-locale="zh">我们先用伪标签训练模型，再用 99 张人工标注图像微调，GWFSS 测试集上的 mIoU 达到 <strong>70.99%</strong>。</span></p>
           <div class="resources">
             <a href="https://arxiv.org/pdf/2512.11874"><svg class="icon"><use href="#pdf"/></svg>PDF</a>
             <a href="https://arxiv.org/abs/2512.11874"><svg class="icon"><use href="#external"/></svg>arXiv</a>
